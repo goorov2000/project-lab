@@ -1,0 +1,93 @@
+.users-page {
+  max-inline-size: 1040px;
+  margin-inline: auto;
+  padding: 24px var(--board-gutter);
+}
+
+.users-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 20px;
+}
+
+.users-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: start;
+}
+.users-table col:nth-child(1) { width: 32%; }
+.users-table col:nth-child(2) { width: 36%; }
+.users-table col:nth-child(3) { width: 20%; }
+.users-table col:nth-child(4) { width: 12%; }
+.users-table th {
+  height: 36px;
+  padding-inline: 12px;
+  background: var(--surface-chrome);
+  font-size: .8125rem;
+  font-weight: 600;
+  text-align: start;
+}
+.users-table th:last-child, .users-table td:last-child { text-align: end; }
+.users-table td {
+  height: 48px;
+  padding: 8px 12px;
+  border-block-end: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.users-name > div { display: flex; align-items: center; gap: 8px; }
+.users-name > div > span:last-child { min-inline-size: 0; font-weight: 500; }
+.users-table td[data-cell="email"] { color: var(--text-secondary); font-size: .875rem; line-height: 1.4286; }
+.users-role { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; line-height: 1.4286; }
+.users-role svg { flex: none; }
+.users-table .icon-button { --icon-target: 28px; }
+.mobile-field-label { display: none; }
+.users-menu-note { padding: 6px 8px; color: var(--text-muted); font-size: .75rem; line-height: 1.5; }
+.users-loading { display: grid; gap: 1px; min-block-size: 144px; }
+.users-loading > div { height: 48px; }
+.user-form { display: grid; gap: 12px; }
+.user-form-submit { position: relative; padding-inline: 36px; }
+.user-form-submit > .pending-mark { position: absolute; inset-inline-start: 12px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .users-table tbody tr:hover { background: var(--surface-hover); }
+}
+
+@media (max-width: 767px) {
+  .users-table, .users-table tbody { display: block; }
+  .users-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .users-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'name actions' 'email email' 'role role';
+    align-items: center;
+    gap: 4px;
+    min-block-size: 72px;
+    padding-block: 10px;
+    border-block-end: 1px solid var(--line);
+  }
+  .users-table td { min-inline-size: 0; min-block-size: 0; height: auto; padding: 0; border: 0; }
+  .users-table td[data-cell="name"] { grid-area: name; }
+  .users-table td[data-cell="email"] { grid-area: email; }
+  .users-table td[data-cell="role"] { grid-area: role; }
+  .users-table td:is([data-cell="email"], [data-cell="role"]) {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+  }
+  .users-table td[data-cell="actions"] { grid-area: actions; }
+  .users-table .icon-button { --icon-target: 44px; }
+  .mobile-field-label { display: inline; color: var(--text-muted); font-size: .8125rem; }
+}
+
+@media (pointer: coarse) { .users-table .icon-button { --icon-target: 44px; } }

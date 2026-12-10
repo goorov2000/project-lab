@@ -1,0 +1,25 @@
+{
+  "name": "dreamtask",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "npm run build && node server/index.js",
+    "test": "node --test tests/api/*.test.js",
+    "check": "node --check server/index.js && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "lucide-react": "1.88.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "vite": "8.4.1"
+  }
+}

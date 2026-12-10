@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>DreamTask</title>
+    <script>
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches
+      let mode
+      try { mode = localStorage.getItem('dreamtask-theme') } catch {}
+      document.documentElement.dataset.theme = mode === 'light' || mode === 'dark'
+        ? mode
+        : prefersDark ? 'dark' : 'light'
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

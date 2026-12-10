@@ -1,0 +1,7 @@
+node_modules/
+dist/
+__pycache__/
+data/*.sqlite*
+demo_output/
+playwright-report/
+test-results/

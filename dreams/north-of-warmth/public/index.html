@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111b24">
+  <title>North of Warmth — северная экспедиция</title>
+  <link rel="icon" href="/assets/mark.ico">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="#expedition" aria-label="North of Warmth, экспедиция">
+        <span class="brand-mark" data-icon="mountains"></span><span>NORTH OF WARMTH</span>
+      </a>
+      <nav aria-label="Разделы игры">
+        <button id="nav-expedition" aria-current="page"><i data-icon="compass"></i>Экспедиция</button>
+        <button id="nav-garage"><i data-icon="tool"></i>Гараж</button>
+      </nav>
+      <div class="head-tools">
+        <span class="wallet" title="Кредиты" aria-label="Баланс кредитов"><i data-icon="coin"></i><b id="balance">0</b><span>кр.</span></span>
+        <button class="icon-btn help-btn" aria-label="Управление" title="Управление" id="help"><i data-icon="help"></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="expedition">
+      <section class="console" aria-label="Заезд">
+        <div class="stage" id="stage" data-mode="ready">
+          <canvas id="scene" aria-label="Вид сбоку на фургон и заснеженную трассу"></canvas>
+          <div class="stage-shade"></div>
+          <div class="intro" id="intro">
+            <div class="title-block">
+              <div class="route-label"><span></span>СЕВЕРНАЯ КАНАДА</div>
+              <h1 class="game-title" lang="en">NORTH OF<br><em>WARMTH</em></h1>
+              <p id="mission">Доставьте свет и тепло к лесопилке.</p>
+            </div>
+            <div class="departure">
+              <div class="sign"><i data-icon="flag"></i><div><small id="stage-label"></small><strong id="destination"></strong></div></div>
+              <div class="conditions"><b id="sign-length"></b><span class="weather"><i id="weather-icon" data-icon="sun"></i><span id="weather-name">Штиль</span></span></div>
+              <div class="departure-actions"><button class="primary" id="start" disabled><i data-icon="play"></i>Загрузка…</button>
+              <button class="secondary" id="map-open"><i data-icon="compass"></i>Карта маршрута</button></div>
+              <div id="key-guide" class="key-guide"></div>
+              <p class="touch-help">Газ слева · Прыжок и наклон справа</p>
+            </div>
+          </div>
+          <button id="pause" class="stage-btn" aria-label="Пауза" title="Пауза (Esc)" hidden><i data-icon="pause"></i></button>
+        </div>
+        <div class="overlay" id="overlay" hidden>
+          <div class="overlay-box">
+            <button id="result-map" type="button" aria-label="Карта маршрута"><small id="overlay-route"></small><i data-icon="compass"></i></button><h2 id="overlay-title"></h2>
+            <p id="overlay-details"></p>
+            <div id="overlay-actions"></div>
+          </div>
+        </div>
+        <div class="hud" aria-label="Приборы">
+          <div class="fuel-row"><i data-icon="fuel"></i><span class="fuel-track"><span id="fuel-fill"></span></span><b><span id="fuel">100</span>%</b></div>
+          <div class="telemetry"><span><i data-icon="flag"></i><b id="distance">0</b> <small id="route-length">/ 395 м</small></span><span class="speedometer"><i data-icon="gauge"></i><b id="speed">0</b> км/ч</span></div>
+          <div class="wind-line" hidden><i data-icon="wind"></i><span id="wind-arrow"></span><b id="wind">0</b> м/с</div>
+          <div id="fuel-alert" hidden>⚠ Мало топлива</div>
+        </div>
+        <div class="touch-pad" id="touch-pad" aria-label="Управление фургоном" hidden>
+          <div class="pedals">
+            <button data-control="brake" aria-label="Тормоз"><i data-icon="brake"></i><span>Тормоз</span></button>
+            <button data-control="gas" aria-label="Газ"><i data-icon="gas"></i><span>Газ</span></button>
+          </div><div class="air-keys">
+            <button data-control="up" aria-label="Поднять нос"><i data-icon="up"></i><span>Нос ↑</span></button>
+            <button data-control="down" aria-label="Опустить нос"><i data-icon="down"></i><span>Нос ↓</span></button>
+            <button data-control="jump" aria-label="Прыжок"><i data-icon="jump"></i><span>Прыжок</span></button>
+          </div>
+        </div>
+      </section>
+      <dialog class="routes" id="route-section" aria-labelledby="routes-title">
+        <div class="dialog-body"><div class="dialog-heading"><h2 id="routes-title">Карта маршрута</h2><button class="icon-btn" id="close-map" aria-label="Закрыть карту"><i data-icon="close"></i></button></div>
+        <canvas id="route-map" width="800" height="230" aria-hidden="true"></canvas>
+        <span class="count"><b id="completed">0</b> / 3 пройдено</span><div class="route-list" id="route-list"></div></div>
+      </dialog>
+    </div>
+    <section id="garage" aria-labelledby="garage-title" hidden>
+      <div class="section-top"><h1 id="garage-title">Гараж</h1><span class="location"><i data-icon="tool"></i> Станция обслуживания</span></div>
+      <div class="workshop"><div class="workshop-van"><img src="/assets/expedition-van.webp" alt="Оранжевый экспедиционный фургон в мастерской"><span id="part-marker" aria-hidden="true"></span></div></div>
+      <div class="parts" id="parts"></div>
+      <div class="garage-return"><button class="secondary" id="return"><i data-icon="back"></i>К экспедиции</button></div>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="guide"><div class="dialog-body">
+    <div class="dialog-heading"><h2>Управление</h2><button class="icon-btn" id="close-guide" aria-label="Закрыть"><i data-icon="close"></i></button></div>
+    <div id="guide-keys"></div>
+    <p>Прыгайте перед бревном и ставьте фургон на колёса. Следите за снегом и флюгерами, чтобы учесть порыв ветра.</p>
+    <p>На телефоне педали слева, прыжок и наклон справа. Можно одновременно держать газ и прыгать.</p>
+  </div></dialog>
+</body>
+</html>

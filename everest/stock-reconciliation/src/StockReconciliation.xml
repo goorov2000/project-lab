@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" version="2.17">
+<ExternalDataProcessor uuid="b2cbfb34-ab78-4d5c-b9cf-a354c6bc3a3a">
+<InternalInfo><xr:ContainedObject><xr:ClassId>c3831ec8-d8d5-4f93-8a22-f9bfae07327f</xr:ClassId><xr:ObjectId>b258b532-bb31-4706-896e-a06394a47e5d</xr:ObjectId></xr:ContainedObject><xr:GeneratedType name="ExternalDataProcessorObject.StockReconciliation" category="Object"><xr:TypeId>26f02d5b-a0be-4ee3-9853-d9579f23050e</xr:TypeId><xr:ValueId>38571d25-998a-43cb-8b80-bb71abf05ace</xr:ValueId></xr:GeneratedType></InternalInfo>
+<Properties><Name>StockReconciliation</Name><Synonym><v8:item><v8:lang>ru</v8:lang><v8:content>Сверка остатков КА и WMS</v8:content></v8:item></Synonym><Comment/><DefaultForm>ExternalDataProcessor.StockReconciliation.Form.MainForm</DefaultForm><AuxiliaryForm/></Properties>
+<ChildObjects><Form>MainForm</Form></ChildObjects></ExternalDataProcessor></MetaDataObject>
