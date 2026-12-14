@@ -22,12 +22,14 @@
 
 ## Приложения
 
-<a href="dreams/dreamtask/"><img src="dreams/dreamtask/board.png" width="49%" alt="DreamTask, доска с открытой задачей"></a>
-<a href="dreams/north-of-warmth/"><img src="dreams/north-of-warmth/gameplay.png" width="49%" alt="North of Warmth, фургон на зимней трассе"></a>
+<a href="dreams/dreamtask/"><img src="dreams/dreamtask/board.png" width="45%" alt="DreamTask, доска с открытой задачей"></a>
+<a href="dreams/winter-is-coming/"><img src="dreams/winter-is-coming/winter-menu.png" width="53%" alt="Winter is Coming, выбор героя на фоне заснеженных гор"></a>
 
 **[DreamTask](dreams/dreamtask/) · трекер для команды.** Перенесите задачу вместе с подзадачами, отправьте её в архив и верните на прежнее место. Отдельно можно проверить, что произойдёт с черновиком, если ответ сервера придёт с задержкой.
 
-**[North of Warmth](dreams/north-of-warmth/) · браузерная игра.** На перевале сравните два заезда с одинаковым запасом топлива. В первом держите газ, во втором перепрыгивайте брёвна и меняйте наклон фургона в воздухе.
+**[Winter is Coming](dreams/winter-is-coming/) · браузерная игра.** Для прототипа на Phaser я собрал зимнюю панораму, выбор героя и сенсорное управление. На странице можно посмотреть маршрут от леса до ворот у Стены и [запись галопа](https://raw.githubusercontent.com/goorov2000/project-lab/main/dreams/winter-is-coming/knight-gallop.mp4).
+
+[Более ранняя игра North of Warmth · код и проверки](dreams/north-of-warmth/)
 
 ## Аналитика
 
